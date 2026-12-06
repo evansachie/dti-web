@@ -104,17 +104,17 @@ export const homeProjectsData = [
   {
     slug: "love-beyond-romance",
     title: "Love Beyond Romance",
-    status: "Recent",
+    status: "Ongoing",
     category: "Mental Health",
     description:
-      "Exploring Love, Responsibility, and Youth Mental Health through Theatre for Development narratives across Ghana.",
-    image: "/gallery/love-project.jpg",
+      "Faith, relationships and mental health through Theatre for Development. After ~800 attended our University of Ghana pilot, the Church Edition is coming, in strategic partnership with Yonkodo Foundation.",
+    image: "/projects/love-beyond-romance/church-edition-poster.jpeg",
     categoryBg: "#eab308",
   },
   {
     slug: "dialogue-on-the-stage",
     title: "Dialogue on the Stage",
-    status: "Previous",
+    status: "Completed",
     category: "Culture & Development",
     description:
       "Exploring cultural practices and modern influences in marriage through an award-winning stage play titled 'The Price of Love'.",

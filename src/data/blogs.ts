@@ -1,3 +1,24 @@
+export type BlogBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "quote"; paragraphs: string[]; author: string; role: string }
+  | { type: "stats"; items: { value: string; label: string }[] }
+  | { type: "steps"; items: { title: string; description: string }[] }
+  | {
+      type: "partners";
+      logos: { src: string; alt: string }[];
+      caption: string;
+    }
+  | { type: "image"; src: string; alt: string; caption?: string }
+  | {
+      type: "cta";
+      title: string;
+      text: string;
+      actions: { label: string; href: string; primary?: boolean }[];
+    }
+  | { type: "note"; text: string }
+  | { type: "about"; title: string; text: string };
+
 export interface BlogPost {
   title: string;
   category: string;
@@ -5,9 +26,148 @@ export interface BlogPost {
   readTime: string;
   slug: string;
   excerpt: string;
+  /** Landscape image used for cards and link previews. */
   image: string;
   content?: string[];
+  /** Rich article body; takes precedence over `content`. */
+  blocks?: BlogBlock[];
+  /** Portrait poster shown at the top of the article and in the spotlight. */
+  poster?: string;
+  /** Accent colour for posts with their own campaign look. */
+  accent?: string;
 }
+
+const LBR_ASSETS = "/projects/love-beyond-romance";
+
+export const partnershipAnnouncement: BlogPost = {
+  title:
+    "DTI Announces Strategic Partnership with Yonkodo Foundation for “Love Beyond Romance”",
+  category: "Partnerships",
+  date: "December 5, 2026",
+  readTime: "4 min read",
+  slug: "dti-announces-strategic-partnership-with-yonkodo-foundation-for-love-beyond-romance",
+  excerpt:
+    "The Developmental Theatre Initiative (DTI) has announced a strategic partnership with Yonkodo Foundation for Love Beyond Romance: Faith, Relationships and Mental Health, a Theatre for Development project that opens honest conversations about love, trust and emotional wellbeing.",
+  image: `${LBR_ASSETS}/church-edition-banner.jpeg`,
+  poster: `${LBR_ASSETS}/church-edition-poster.jpeg`,
+  accent: "#E8628A",
+  blocks: [
+    {
+      type: "partners",
+      logos: [
+        { src: "/logo.png", alt: "Developmental Theatre Initiative" },
+        { src: `${LBR_ASSETS}/yonkodo-logo.jpeg`, alt: "Yonkodo Foundation" },
+      ],
+      caption: "Accra · A strategic partnership for Love Beyond Romance",
+    },
+    {
+      type: "paragraph",
+      text: "The partnership will strengthen the project's reach and impact as DTI prepares its next edition for adults aged 18 and above. The edition is planned for May 2027, which the Mental Health Authority (MHA) has designated Purple Month for mental health awareness in Ghana.",
+    },
+    {
+      type: "quote",
+      paragraphs: [
+        "We believe that conversations about love, relationships and mental health must go beyond conventional discussions and reach the spaces where young people live, learn, worship and build relationships. Through Love Beyond Romance, we are using Theatre for Development to create an environment where difficult experiences can be expressed, important questions can be explored and meaningful conversations can begin.",
+        "Our partnership with Yonkodo Foundation is an important step towards strengthening this vision. By bringing together our respective strengths and expertise, we hope to create a more meaningful platform for youth engagement, mental health awareness and social change. We recognise that no single organisation can address these complex issues alone, and we believe that collective action is essential to creating healthier individuals, relationships and communities.",
+      ],
+      author: "Enoch Aggrey",
+      role: "Founder and Executive Director, Developmental Theatre Initiative (DTI)",
+    },
+    { type: "heading", text: "Building on a successful pilot" },
+    {
+      type: "paragraph",
+      text: "Love Beyond Romance was conceptualised by Mr. Aggrey and first delivered on 31 March 2026 at the University of Ghana, in collaboration with the Department of Theatre Arts. The programme featured When Love Hurts, a play about financial pressure, peer expectation and silence in a young couple's relationship. It deliberately ends unresolved so the audience can take over the conversation. A psychologist was on site throughout.",
+    },
+    {
+      type: "stats",
+      items: [
+        { value: "~800", label: "attended the University of Ghana pilot" },
+        { value: "~600", label: "participants expected at the Church Edition" },
+        { value: "May 2027", label: "next edition, in Purple Month" },
+      ],
+    },
+    {
+      type: "paragraph",
+      text: "Many participants said the story mirrored their own lives, and the discussion went beyond the play to topics such as trust, betrayal and fear of vulnerability.",
+    },
+    {
+      type: "image",
+      src: "/gallery/love-project.jpg",
+      alt: "Love Beyond Romance pilot poster",
+      caption: "The University of Ghana pilot, 31 March 2026.",
+    },
+    { type: "heading", text: "How the programme works" },
+    {
+      type: "steps",
+      items: [
+        {
+          title: "Participatory drama",
+          description:
+            "A story on love, trust, betrayal, emotional distress and peer pressure.",
+        },
+        {
+          title: "Facilitated dialogue",
+          description:
+            "Audiences reflect, suggest alternative responses and share views.",
+        },
+        {
+          title: "Mental health session",
+          description: "Led by a qualified practitioner.",
+        },
+        {
+          title: "Faith & values reflection",
+          description:
+            "Led by pastoral leaders. It complements professional care and never replaces it.",
+        },
+        {
+          title: "Counselling & referral",
+          description:
+            "Information on professional counselling and where to find qualified support.",
+        },
+      ],
+    },
+    { type: "heading", text: "What's next" },
+    {
+      type: "paragraph",
+      text: "The next edition will include a staged forum, where audience members step into the scene and try alternative responses, and a counselling corner staffed by qualified professionals. Yonkodo Foundation will draw on mental health professionals within its network to provide professional input and support for the initiative. Venue and date will be announced once confirmed.",
+    },
+    {
+      type: "quote",
+      paragraphs: [
+        "At Yonkodo Foundation, we believe that mental health must be understood from a holistic perspective. It is not simply about the absence or presence of mental illness; it is also about our emotional well-being, the quality of our relationships, our sense of belonging, our ability to connect with others and the environments in which we live and interact.",
+        "We are particularly excited about the opportunity to use theatre and storytelling as tools for mental health awareness and social engagement. Sometimes, a compelling story, a relatable character or a moment on stage can communicate something that opens a person's mind, challenges an assumption or encourages a conversation they may otherwise have avoided.",
+      ],
+      author: "The Yonkodo Team",
+      role: "Yonkodo Foundation",
+    },
+    {
+      type: "cta",
+      title: "Get involved",
+      text: "DTI invites faith communities, schools, mental health professionals, development organisations and corporate partners to support the project through funding, expertise or in-kind contributions. Volunteers are needed as actors, media and publicity, interviewers, welfare and logistics, and every volunteer receives a Certificate of Participation.",
+      actions: [
+        {
+          label: "Explore the project",
+          href: "/projects/love-beyond-romance",
+          primary: true,
+        },
+        { label: "Volunteer with us", href: "/volunteer" },
+        {
+          label: "Become a sponsor",
+          href: "mailto:partnership@developmentaltheatreinitiative.com?subject=Love%20Beyond%20Romance%20sponsorship",
+        },
+      ],
+    },
+    {
+      type: "note",
+      text: "Love Beyond Romance is an educational and community-engagement initiative and is not a substitute for clinical diagnosis, therapy or emergency mental health care. Contact: +233 24 713 4085 · info@developmentaltheatreinitiative.com",
+    },
+    {
+      type: "about",
+      title: "About DTI",
+      text: "The Developmental Theatre Initiative is a non-profit organisation, founded in 2025, that uses theatre, creative arts and community participation to promote sustainable development in Ghana and beyond.",
+    },
+  ],
+};
 
 export const featuredPost: BlogPost = {
   title: "When the Water Rises, It Remembers What We Threw Away",
@@ -264,6 +424,7 @@ export const blogPosts: BlogPost[] = [
 ];
 
 export const allBlogPosts: BlogPost[] = [
+  partnershipAnnouncement,
   featuredPost,
   featuredPostMiddle,
   featuredPostTwo,

@@ -9,12 +9,15 @@ import {
   featuredPostFourth,
   blogPosts,
   categoryColors,
+  partnershipAnnouncement,
 } from "@/data/blogs";
+import { BlogSpotlight } from "@/components/blogs/BlogSpotlight";
 
 export function BlogsListSection() {
   return (
     <section className="py-24 px-6 bg-white w-full">
       <div className="max-w-[1200px] mx-auto">
+        <BlogSpotlight post={partnershipAnnouncement} />
         <div className="mb-24 flex flex-col gap-16">
           <div>
             <div className="flex items-center gap-4 mb-8">

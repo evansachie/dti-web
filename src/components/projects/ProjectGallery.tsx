@@ -6,9 +6,16 @@ import { X, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ProjectGalleryProps {
   images: string[];
+  title?: string;
+  /** "portrait" shows each image uncropped in a tall tile (e.g. posters). */
+  variant?: "square" | "portrait";
 }
 
-export function ProjectGallery({ images }: ProjectGalleryProps) {
+export function ProjectGallery({
+  images,
+  title = "Gallery",
+  variant = "square",
+}: ProjectGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const handlePrevious = useCallback(
@@ -58,20 +65,26 @@ export function ProjectGallery({ images }: ProjectGalleryProps) {
         className="text-3xl text-[#252A34] font-medium mb-8"
         style={{ fontFamily: "var(--font-playfair-display), serif" }}
       >
-        Gallery
+        {title}
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {images.map((img, idx) => (
           <div
             key={idx}
-            className="relative aspect-square bg-zinc-100 overflow-hidden group cursor-pointer"
+            className={`relative overflow-hidden group cursor-pointer ${
+              variant === "portrait"
+                ? "aspect-[1131/1600] bg-[#120609]"
+                : "aspect-square bg-zinc-100"
+            }`}
             onClick={() => setSelectedIndex(idx)}
           >
             <Image
               src={img}
-              alt={`Gallery ${idx + 1}`}
+              alt={`${title} ${idx + 1}`}
               fill
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
+              className={`${
+                variant === "portrait" ? "object-contain" : "object-cover"
+              } group-hover:scale-105 transition-transform duration-500`}
               sizes="(max-width: 768px) 100vw, 33vw"
             />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">

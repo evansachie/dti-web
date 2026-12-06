@@ -1,31 +1,91 @@
 import { ReactNode } from "react";
 
+export type ProjectStatus = "Ongoing" | "Upcoming" | "Completed";
+
+export const projectStatusOrder: ProjectStatus[] = [
+  "Ongoing",
+  "Upcoming",
+  "Completed",
+];
+
+export interface ProjectShowcase {
+  /** Accent colour used by the showcase sections (defaults to DTI green). */
+  accent?: string;
+  stats?: { value: string; label: string }[];
+  howItWorks?: {
+    intro: string;
+    items: { title: string; description: string }[];
+  };
+  pilot?: {
+    heading: string;
+    date: string;
+    image: string;
+    paragraphs: string[];
+  };
+  timeline?: {
+    date: string;
+    title: string;
+    description: string;
+    state: "done" | "current" | "next";
+  }[];
+  partner?: {
+    name: string;
+    logo: string;
+    tagline?: string;
+    paragraphs: string[];
+    link?: { label: string; href: string };
+  };
+  getInvolved?: {
+    heading: string;
+    intro: string;
+    volunteerRoles: { title: string; description: string }[];
+    volunteerPerk?: string;
+    sponsorWays: { title: string; description: string }[];
+    contacts: { label: string; value: string; href: string }[];
+  };
+  posters?: string[];
+  closingLine?: string;
+  disclaimer?: string;
+}
+
 export interface ProjectDetail {
   slug: string;
   title: string;
   subtitle: string;
   category: string;
   location: string;
+  /** Free-text timing, e.g. "17th May 2025" or "September – December 2026". */
   duration: string;
-  status: string;
+  status: ProjectStatus;
   heroImage: string;
+  /** CSS object-position for the detail-page hero, e.g. "50% 20%". */
+  heroImagePosition?: string;
+  /** Image for the projects list; defaults to heroImage. */
+  cardImage?: string;
+  cardImageFit?: "cover" | "contain";
+  cardAspect?: "square" | "wide";
   description: string;
+  highlights: string[];
   details: {
+    /** Paragraphs are separated by a blank line. */
     background: string | ReactNode;
+    backgroundHeading?: string;
     aim: string;
-    objectives: string[];
-    coreComponents: string[];
-    targetAudience: string[];
-    geographicScope: string;
-    implementationStrategy: {
+    aimLabel?: string;
+    objectives?: string[];
+    coreComponents?: string[];
+    targetAudience?: string[];
+    geographicScope?: string;
+    implementationStrategy?: {
       phase1: string[];
       phase2: string[];
       phase3: string[];
     };
-    stakeholders: string[];
-    expectedOutcomes: string[];
-    sustainability: string[];
+    stakeholders?: string[];
+    expectedOutcomes?: string[];
+    sustainability?: string[];
     galleryImages?: string[];
+    showcase?: ProjectShowcase;
   };
 }
 
@@ -39,6 +99,11 @@ export const projectsData: ProjectDetail[] = [
     location: "Nationwide",
     duration: "12 months",
     status: "Upcoming",
+    highlights: [
+      "Interactive Theatre",
+      "Community Clean-ups",
+      "Demonstration Workshops",
+    ],
     description:
       "Environmental Hygiene Awareness Project is focused on educating communities on proper sanitation practices through theatre performances, health walks, clean-up exercises, and demonstration of proper waste disposal.",
     heroImage:
@@ -128,6 +193,12 @@ export const projectsData: ProjectDetail[] = [
     location: "Nationwide",
     duration: "12 months",
     status: "Upcoming",
+    highlights: [
+      "Student Theatre Training",
+      "Short Play Development",
+      "Leadership Building",
+      "Inter-school Showcases",
+    ],
     description:
       "A school-based Theatre for Development programme that visits schools to train students in participatory theatre, develop short plays, and build confidence, creativity, and leadership skills among young people.",
     heroImage:
@@ -200,75 +271,42 @@ export const projectsData: ProjectDetail[] = [
   {
     slug: "love-beyond-romance",
     title: "Love Beyond Romance",
-    subtitle: "Exploring Love, Responsibility, and Youth Mental Health",
+    subtitle: "Faith, Relationships and Mental Health",
     category: "Mental Health",
-    location: "Theatre Department, University of Ghana",
-    duration: "31/03/2026",
-    status: "Recent",
+    location:
+      "University of Ghana (pilot) · Church Edition venue to be announced",
+    duration: "Pilot: 31 March 2026 · Next edition: May 2027",
+    status: "Ongoing",
+    heroImage: "/projects/love-beyond-romance/church-edition-banner.jpeg",
+    heroImagePosition: "50% 30%",
+    cardImage: "/projects/love-beyond-romance/church-edition-poster.jpeg",
+    cardImageFit: "contain",
+    highlights: [
+      "Participatory Drama & Forum Theatre",
+      "Mental Health Sessions",
+      "Faith & Values Reflection",
+      "Counselling & Referral Support",
+    ],
     description:
-      "A participatory project across Ghana that uses theatrical narratives to navigate the complexities of modern and traditional responsibility within relationships.",
-    heroImage: "/gallery/love-project.jpg",
+      "Young people are asking big questions about love, trust, identity, rejection and belonging, often with nowhere safe to say them out loud. Love Beyond Romance uses Theatre for Development to turn private struggles into shared, safe conversations about relationships, emotional wellbeing and faith. A DTI project in strategic partnership with Yonkodo Foundation.",
     details: {
+      backgroundHeading: "Why This Matters",
       background:
-        "In recent years, Ghana has witnessed a growing concern around youth mental health, particularly among young people navigating relationships, academic pressures, unemployment, and social expectations. The influence of social media and modern relationship culture has further shaped unrealistic perceptions of love, often leading to emotional distress, anxiety, and unhealthy behavioral patterns. Despite the increasing need for mental health awareness, many young people lack safe, engaging, and culturally relevant platforms to discuss these issues openly. Love Beyond Romance was initially developed as a community-based Theatre for Development (TfD) project at the University of Ghana, where it successfully engaged students through performance, dialogue, and participatory activities. Building on this pilot success, the project seeks to expand into a national initiative to reach a wider youth population across Ghana.",
-      aim: "To promote youth mental health awareness, emotional resilience, and responsible relationship practices across Ghana through participatory theatre and community engagement.",
-      objectives: [
-        "To increase awareness of youth mental health issues nationwide.",
-        "To promote responsible attitudes toward love and relationships among young people.",
-        "To create safe platforms for dialogue using Theatre for Development.",
-        "To reduce stigma associated with mental health discussions.",
-        "To build partnerships with institutions for sustained youth development programmes.",
-      ],
-      coreComponents: [
-        "Community Health Walks (“Steps Beyond Roses”)",
-        "Basic Health Screening & Mental Health Support",
-        "Interactive Youth Engagement Activities",
-        "Theatre for Development Performances",
-        "Facilitated Dialogue Sessions with Experts",
-        "Media Coverage & TV/Online Programming",
-      ],
+        "Young people are asking big questions about love, trust, identity, rejection and belonging, often with nowhere safe to say them out loud. Love Beyond Romance uses Theatre for Development to turn private struggles into shared, safe conversations about relationships, emotional wellbeing and faith.\n\nPeer pressure, family pain and heartbreak shape how people build relationships, handle conflict and seek help. Yet in homes, churches, schools and communities, these conversations are hard to start. Stigma, fear of judgement and widespread misconceptions keep many silent.\n\nStories open the door that lectures cannot.",
+      aimLabel: "Our Vision",
+      aim: "A society where people understand themselves, build healthy relationships, take responsibility for their choices and value their mental health every day.",
       targetAudience: [
-        "Youth (15–35 years)",
-        "University and SHS students",
-        "Youth groups and community organizations",
-        "Educators and youth advocates",
+        "Young people and adults aged 18 and above",
+        "Faith communities and church congregations",
+        "University students (pilot audience)",
       ],
       geographicScope:
-        "The project will be implemented across all regions of Ghana, beginning with a pilot expansion phase in selected regions before scaling nationwide.",
-      implementationStrategy: {
-        phase1: [
-          "Build on University of Ghana success",
-          "Extend to selected universities and communities",
-        ],
-        phase2: [
-          "Collaborate with media houses such as TV3 Network Limited",
-          "Develop a TV and digital series",
-        ],
-        phase3: [
-          "Regional activations across Ghana",
-          "Institutional partnerships",
-        ],
-      },
+        "Piloted at the University of Ghana, Legon. The next edition (the Church Edition) will be announced once the venue and date are confirmed.",
       stakeholders: [
-        "Ghana Health Service",
-        "Mental Health Authority Ghana",
-        "Ministry of Youth and Sports Ghana",
-        "Universities and educational institutions",
-        "Media organizations",
-        "NGOs and corporate sponsors",
-      ],
-      expectedOutcomes: [
-        "Increased national awareness of youth mental health",
-        "Improved understanding of responsible relationships",
-        "Reduced stigma surrounding mental health issues",
-        "Strengthened youth engagement and participation",
-        "Established sustainable partnerships for long-term impact",
-      ],
-      sustainability: [
-        "Institutional partnerships",
-        "Media integration (TV & digital platforms)",
-        "Continuous community engagement",
-        "Capacity building for youth facilitators",
+        "Yonkodo Foundation (strategic partner)",
+        "Department of Theatre Arts, University of Ghana",
+        "Faith communities",
+        "Mental health professionals",
       ],
       galleryImages: [
         "/gallery/2.jpg",
@@ -278,6 +316,175 @@ export const projectsData: ProjectDetail[] = [
         "/gallery/45.jpeg",
         "/gallery/46.jpeg",
       ],
+      showcase: {
+        accent: "#E8628A",
+        stats: [
+          { value: "~800", label: "attended our University of Ghana pilot" },
+          {
+            value: "~600",
+            label: "participants expected at the Church Edition",
+          },
+          { value: "GH₵40,000", label: "programme budget to raise" },
+        ],
+        howItWorks: {
+          intro:
+            "Relatable characters and dramatic storytelling invite audiences to examine everyday experiences, question harmful assumptions and imagine healthier responses. Each programme brings together:",
+          items: [
+            {
+              title: "Participatory Drama",
+              description:
+                "A participatory drama on love, trust, betrayal, emotional distress and peer pressure.",
+            },
+            {
+              title: "Facilitated Dialogue",
+              description:
+                "Audiences reflect, suggest alternative responses and share views, always voluntarily and without judgement.",
+            },
+            {
+              title: "Mental Health Session",
+              description:
+                "Led by a qualified or trained practitioner on wellbeing, warning signs, myths and where to find help.",
+            },
+            {
+              title: "Faith & Values Reflection",
+              description:
+                "Led by pastoral leaders, complementing professional care and never replacing it.",
+            },
+            {
+              title: "Counselling & Referral",
+              description:
+                "Counselling information and referral so participants know where to turn for qualified support.",
+            },
+          ],
+        },
+        pilot: {
+          heading: "Proven on Stage: Our University of Ghana Pilot",
+          date: "31 March 2026",
+          image: "/gallery/love-project.jpg",
+          paragraphs: [
+            "Love Beyond Romance was conceptualised by Enoch Aggrey and first delivered on 31 March 2026 at the University of Ghana, with the Department of Theatre Arts. The play, When Love Hurts, follows Kojo and Ama as financial pressure, peer expectation and silence build toward a crisis. It deliberately ends unresolved, and a Joker hands the problem to the audience.",
+            "The response was striking. Many said the story mirrored their own lives, and the audience took over the conversation. With a psychologist on site, participants spoke openly about trust, betrayal and fear of vulnerability.",
+          ],
+        },
+        timeline: [
+          {
+            date: "31 March 2026",
+            title: "University of Ghana pilot",
+            description:
+              "When Love Hurts is staged with the Department of Theatre Arts, with a psychologist on site.",
+            state: "done",
+          },
+          {
+            date: "December 2026",
+            title: "Strategic partnership with Yonkodo Foundation",
+            description:
+              "Yonkodo Foundation joins to strengthen the project's reach, bringing mental health professionals from its network.",
+            state: "current",
+          },
+          {
+            date: "Now",
+            title: "Call for volunteers and sponsors",
+            description:
+              "We are building the team and raising the programme budget for the Church Edition.",
+            state: "current",
+          },
+          {
+            date: "May 2027",
+            title: "Church Edition, in Purple Month",
+            description:
+              "The next edition, for adults aged 18 and above, with a larger audience, a staged forum where audience members step into the scene, and a counselling corner with qualified professionals. Venue and date will be announced once confirmed.",
+            state: "next",
+          },
+        ],
+        partner: {
+          name: "Yonkodo Foundation",
+          logo: "/projects/love-beyond-romance/yonkodo-logo.jpeg",
+          tagline: "Listen · Support · Care",
+          paragraphs: [
+            "DTI is pleased to announce a strategic partnership with Yonkodo Foundation for Love Beyond Romance. Together, we aim to strengthen the project's reach and impact and to create safe, constructive spaces where people can engage with sensitive issues.",
+            "Yonkodo Foundation will draw on mental health professionals within its network to provide professional input and support for the initiative.",
+          ],
+          link: {
+            label: "Read the announcement",
+            href: "/blogs/dti-announces-strategic-partnership-with-yonkodo-foundation-for-love-beyond-romance",
+          },
+        },
+        getInvolved: {
+          heading: "Join the Conversation",
+          intro:
+            "We invite faith communities, schools, mental health professionals, development organisations and corporate partners to take part, through funding, expertise or in-kind support.",
+          volunteerRoles: [
+            {
+              title: "Actors",
+              description: "Bring the story to life on stage.",
+            },
+            {
+              title: "Media & Publicity",
+              description:
+                "Photos, video and social media before and on the day.",
+            },
+            {
+              title: "Interviewers",
+              description: "Listen to the audience and gather their feedback.",
+            },
+            {
+              title: "Welfare",
+              description: "Look after participants, performers and guests.",
+            },
+            {
+              title: "Logistics",
+              description:
+                "Ushering, set-up and keeping the day running smoothly.",
+            },
+          ],
+          volunteerPerk:
+            "Every volunteer receives a Certificate of Participation.",
+          sponsorWays: [
+            {
+              title: "Fund",
+              description: "Cover all or part of the programme budget.",
+            },
+            {
+              title: "Professional Support",
+              description: "Provide a psychologist or counsellors.",
+            },
+            {
+              title: "In-kind Support",
+              description: "Media, printing or shirt sponsorship.",
+            },
+            {
+              title: "Programme Support",
+              description: "Evaluation, volunteers and referral services.",
+            },
+          ],
+          contacts: [
+            {
+              label: "Sponsorship & general enquiries",
+              value: "+233 24 713 4085",
+              href: "tel:+233247134085",
+            },
+            {
+              label: "Partnerships",
+              value: "partnership@developmentaltheatreinitiative.com",
+              href: "mailto:partnership@developmentaltheatreinitiative.com?subject=Love%20Beyond%20Romance%20sponsorship",
+            },
+            {
+              label: "Volunteering",
+              value: "careers@developmentaltheatreinitiative.com",
+              href: "mailto:careers@developmentaltheatreinitiative.com?subject=Love%20Beyond%20Romance%20volunteer",
+            },
+          ],
+        },
+        posters: [
+          "/projects/love-beyond-romance/church-edition-poster.jpeg",
+          "/projects/love-beyond-romance/call-for-volunteers.jpeg",
+          "/projects/love-beyond-romance/become-a-sponsor.jpeg",
+        ],
+        closingLine:
+          "Because love is more than romance. It is also responsibility, respect, understanding, faith and how we treat one another.",
+        disclaimer:
+          "Love Beyond Romance is an educational and community-engagement initiative. It is not a substitute for clinical diagnosis, therapy or emergency mental health care.",
+      },
     },
   },
   {
@@ -287,7 +494,13 @@ export const projectsData: ProjectDetail[] = [
     category: "Culture & Development",
     location: "Central Region, Ghana",
     duration: "17th May 2025",
-    status: "Previous",
+    status: "Completed",
+    cardAspect: "wide",
+    highlights: [
+      "Participatory Research",
+      "Stage Performance",
+      "Community Dialogue",
+    ],
     description:
       "A Theatre for Development project exploring cultural practices and modern influences in marriage through a stage play titled 'The Price of Love.'",
     heroImage: "/gallery/12.jpg",
@@ -367,7 +580,12 @@ export const projectsData: ProjectDetail[] = [
     category: "Youth Development",
     location: "Madina, Greater Accra (Pilot)",
     duration: "September – December 2026",
-    status: "Upcoming",
+    status: "Ongoing",
+    highlights: [
+      "Youth Employment Research",
+      "Eight Participatory TfD Sessions",
+      "Public Performance & Dialogue",
+    ],
     description:
       "A Theatre for Development project exploring youth employment, underemployment, and meaningful work. Through participatory research, storytelling, and theatre, the project brings young people together to examine the gap between being employed and experiencing meaningful, dignified, and adequate employment — culminating in a public performance and structured community dialogue.",
     heroImage:
