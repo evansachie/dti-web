@@ -11,7 +11,7 @@ const legalRoutes = ["/privacy-policy", "/terms-of-service"];
 
 const projectLastModified: Record<string, Date> = {
   "clean-earth-clear-future": new Date("2026-05-22"),
-  "love-beyond-romance": new Date("2026-03-31"),
+  "love-beyond-romance": new Date("2026-12-05"),
   "dialogue-on-the-stage": new Date("2025-05-17"),
   "working-but-not-working": new Date("2026-09-20"),
 };

@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { allBlogPosts, categoryColors } from "@/data/blogs";
 import { createPageMetadata } from "@/lib/seo";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
+import { BlogBlocks } from "@/components/blogs/BlogBlocks";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -89,22 +90,42 @@ export default async function BlogDetailPage({ params }: Props) {
               {post.title}
             </h1>
 
-            <div className="relative w-full aspect-video overflow-hidden mb-10 bg-zinc-50 border border-zinc-100 rounded-sm">
-              <Image
-                src={post.image}
-                alt={post.title}
-                fill
-                className="object-contain p-4"
-                priority
-              />
-            </div>
+            {post.poster ? (
+              <div className="relative w-full aspect-4/5 sm:aspect-[4/3] overflow-hidden mb-10 bg-[#120609]">
+                <Image
+                  src={post.poster}
+                  alt={post.title}
+                  fill
+                  className="object-contain py-6"
+                  sizes="(max-width: 1024px) 100vw, 800px"
+                  preload
+                />
+              </div>
+            ) : (
+              <div className="relative w-full aspect-video overflow-hidden mb-10 bg-zinc-50 border border-zinc-100 rounded-sm">
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  fill
+                  className="object-contain p-4"
+                  preload
+                />
+              </div>
+            )}
 
             <div className="prose prose-zinc max-w-none text-[15px] leading-[1.85] text-zinc-600">
-              <p className="text-xl font-medium text-[#252A34] mb-8 leading-relaxed">
+              <p
+                className="text-xl font-medium text-[#252A34] mb-8 leading-relaxed border-l-4 pl-5"
+                style={{ borderColor: post.accent ?? "transparent" }}
+              >
                 {post.excerpt}
               </p>
 
-              {post.content ? (
+              {post.blocks ? (
+                <div className="not-prose">
+                  <BlogBlocks blocks={post.blocks} accent={post.accent} />
+                </div>
+              ) : post.content ? (
                 post.content.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))

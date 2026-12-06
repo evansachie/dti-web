@@ -1,10 +1,10 @@
-import { blogPosts } from "@/data/blogs";
+import { blogPosts, partnershipAnnouncement } from "@/data/blogs";
 import { ArrowRight, Calendar } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 export function LatestNewsSection() {
-  const newsItems = blogPosts.slice(0, 3);
+  const newsItems = [partnershipAnnouncement, ...blogPosts].slice(0, 3);
 
   return (
     <section className="py-24 px-6 bg-white w-full border-t border-zinc-100">
